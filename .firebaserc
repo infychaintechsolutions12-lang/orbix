@@ -1,0 +1,18 @@
+{
+  "projects": {
+    "default": "coin-569d1"
+  },
+  "targets": {
+    "coin-569d1": {
+      "hosting": {
+        "main": [
+          "orbix-main"
+        ],
+        "dapp": [
+          "orbix-dapp"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

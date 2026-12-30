@@ -1,0 +1,302 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --cs-bg: #f4f9f9;
+    --cs-surface: #ffffff;
+    --cs-mint: #e4f6f5;
+    --cs-ink: #0d2c32;
+    --cs-muted: #4b6166;
+    --cs-teal: #128f8d;
+    --cs-teal-dark: #0d706e;
+    --cs-cyan: #00dfd8;
+    --cs-cyan-soft: #5eebe6;
+    --cs-radius-card: 10px 24px 12px 26px;
+    --cs-radius-btn: 6px 14px 10px 18px;
+    --cs-shadow-card: -6px 8px 0 rgba(13, 44, 50, 0.16);
+    --cs-shadow-accent: -4px 6px 0 #00dfd8;
+  }
+
+  html,
+  body {
+    margin: 0;
+    min-height: 100%;
+    color: var(--cs-ink);
+    background:
+      radial-gradient(
+        circle at 15% 15%,
+        rgba(0, 223, 216, 0.16),
+        transparent 45%
+      ),
+      radial-gradient(
+        circle at 85% 80%,
+        rgba(18, 143, 141, 0.15),
+        transparent 45%
+      ),
+      var(--cs-bg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: var(--cs-cyan);
+    color: var(--cs-ink);
+  }
+}
+
+@layer components {
+  .cs-lattice-bg {
+    background-image: radial-gradient(
+      rgba(13, 44, 50, 0.14) 1.1px,
+      transparent 1.1px
+    );
+    background-size: 22px 22px;
+    mask-image: radial-gradient(circle at 50% 35%, #000 35%, transparent 92%);
+  }
+
+  .cs-card {
+    @apply rounded-[10px_24px_12px_26px] border-2 border-[#0D2C32] bg-white overflow-hidden;
+    box-shadow: var(--cs-shadow-card);
+  }
+
+  .cs-card-head {
+    @apply flex items-center justify-between gap-2 px-4 py-2.5 bg-[#0D2C32] text-[#5EEBE6] font-mono text-xs font-extrabold uppercase tracking-widest;
+  }
+
+  .cs-title {
+    background: linear-gradient(
+      90deg,
+      #0d2c32 0%,
+      #0d706e 48%,
+      #00dfd8 78%,
+      #0d2c32 100%
+    );
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: csShimmer 5.5s ease-in-out infinite;
+  }
+
+  .cs-tile {
+    @apply relative overflow-hidden rounded-[8px_18px_12px_22px] border-2 border-[#0D2C32] px-3 py-4 text-center transition-transform duration-200 hover:-translate-y-1;
+    background: linear-gradient(180deg, #ffffff 0%, #e4f6f5 100%);
+    box-shadow: var(--cs-shadow-accent);
+  }
+
+  .cs-tile::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      110deg,
+      transparent 28%,
+      rgba(255, 255, 255, 0.65) 50%,
+      transparent 72%
+    );
+    transform: translateX(-130%);
+    animation: csSweep 4.8s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .cs-input {
+    @apply w-full rounded-[6px_14px_10px_18px] border-2 border-[#0D2C32] bg-[#F4F9F9] px-3.5 py-3 font-mono text-xs text-[#0D2C32] transition-colors duration-150 focus:border-[#128F8D] focus:bg-white focus:outline-none sm:text-sm;
+  }
+
+  .cs-btn-primary {
+    @apply w-full inline-flex items-center justify-center gap-2 rounded-[6px_14px_10px_18px] border-2 border-[#0D2C32] px-4 py-3 font-mono text-xs font-black uppercase tracking-wider text-[#0D2C32] transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer;
+    background: linear-gradient(135deg, #00dfd8 0%, #128f8d 100%);
+    box-shadow: -3px 4px 0 #0d2c32;
+  }
+
+  .cs-btn-secondary {
+    @apply w-full inline-flex items-center justify-center gap-2 rounded-[6px_14px_10px_18px] border-2 border-[#0D2C32] bg-[#E4F6F5] px-4 py-3 font-mono text-xs font-black uppercase tracking-wider text-[#0D2C32] transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer;
+    box-shadow: -3px 4px 0 #128f8d;
+  }
+
+  .cs-marquee-track {
+    animation: csMarquee 22s linear infinite;
+  }
+
+  .cs-marquee-track:hover {
+    animation-play-state: paused;
+  }
+
+  .cs-spin-slow {
+    animation: csSpinSlow 36s linear infinite;
+  }
+
+  .cs-spin-reverse {
+    animation: csSpinReverse 44s linear infinite;
+  }
+
+  .cs-progress-bar {
+    animation: csProgressPulse 4s ease-in-out infinite;
+  }
+
+  .cs-anim-down {
+    animation: csSlideDown 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .cs-anim-left {
+    animation: csSlideLeft 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+  }
+
+  .cs-anim-right {
+    animation: csSlideRight 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+  }
+
+  .cs-anim-up {
+    animation: csSlideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+  }
+
+  .cs-float {
+    animation: csFloat 4.2s ease-in-out infinite;
+    box-shadow: -3px 4px 0 #00dfd8;
+  }
+
+  .cs-pulse-dot {
+    box-shadow: 0 0 0 0 rgba(0, 223, 216, 0.8);
+    animation: csPulseRing 2s infinite;
+  }
+}
+
+@keyframes csSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes csSlideLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-34px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes csSlideRight {
+  from {
+    opacity: 0;
+    transform: translateX(34px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes csSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes csFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes csShimmer {
+  0%,
+  100% {
+    background-position: 0% center;
+  }
+  50% {
+    background-position: 100% center;
+  }
+}
+
+@keyframes csSweep {
+  0% {
+    transform: translateX(-130%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+@keyframes csPulseRing {
+  0% {
+    box-shadow: 0 0 0 0 rgba(0, 223, 216, 0.8);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(0, 223, 216, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(0, 223, 216, 0);
+  }
+}
+
+@keyframes csSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes csSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes csMarquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes csProgressPulse {
+  0%,
+  100% {
+    width: 72%;
+  }
+  50% {
+    width: 84%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-anim-down,
+  .cs-anim-left,
+  .cs-anim-right,
+  .cs-anim-up,
+  .cs-float,
+  .cs-pulse-dot,
+  .cs-title,
+  .cs-tile::after,
+  .cs-marquee-track,
+  .cs-spin-slow,
+  .cs-spin-reverse,
+  .cs-progress-bar {
+    animation: none !important;
+    transform: none !important;
+  }
+}
