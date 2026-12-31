@@ -17,8 +17,8 @@ export interface ComingSoonProps {
   storageKey?: string;
 }
 
-const DEFAULT_STORAGE_KEY = "cs_target_ms_2027";
-const DEFAULT_TARGET_MS = new Date("2027-01-01T00:00:00+05:30").getTime();
+const DEFAULT_STORAGE_KEY = "cs_target_ms_2027_1pm"; // bumped so cached browsers pick up the new time
+const DEFAULT_TARGET_MS = new Date("2027-01-01T13:00:00+05:30").getTime();
 
 const TICKER_ITEMS = [
   "BNB SMART CHAIN • BEP-20",
